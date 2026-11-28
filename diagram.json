@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "author": "SRI WAHYUNI",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 161.54,
+      "left": -25.1,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -12.7,
+      "left": -295.7,
+      "rotate": 270,
+      "attrs": { "distance": "77" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -118.8,
+      "left": 176.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 237.3,
+      "left": -273.9,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": -124.04, "left": -28.8, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": -113.8, "left": -77, "rotate": 180, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic2",
+      "top": -23.7,
+      "left": -85.5,
+      "rotate": 90,
+      "attrs": { "distance": "102" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 26.8, "left": 115.2, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -44.05,
+      "left": 134.4,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "ultrasonic2:VCC", "red", [ "h19.2", "v-28.8" ] ],
+    [
+      "vcc1:VCC",
+      "ultrasonic2:VCC",
+      "red",
+      [ "v9.6", "h-19.2", "v57.6", "h0", "v0", "h9.6", "v0", "h0" ]
+    ],
+    [ "gnd1:GND", "ultrasonic1:GND", "black", [ "v0" ] ],
+    [ "ultrasonic2:GND", "ultrasonic1:GND", "black", [ "h-28.8", "v-30" ] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "v0" ] ],
+    [ "esp:5", "ultrasonic1:TRIG", "green", [ "v9.6", "h-105.6", "v-144", "h28.8", "v-96" ] ],
+    [
+      "esp:18",
+      "ultrasonic1:ECHO",
+      "magenta",
+      [ "v9.6", "h115.2", "v-115.2", "h0", "v-9.6", "h-192", "v-96" ]
+    ],
+    [
+      "ultrasonic2:TRIG",
+      "esp:19",
+      "limegreen",
+      [ "h-9.6", "v114.8", "h192", "v144", "h-115.2" ]
+    ],
+    [ "ultrasonic2:ECHO", "esp:21", "green", [ "h0", "v95.2", "h192", "v163.2", "h-105.6" ] ],
+    [ "servo1:V+", "ultrasonic1:VCC", "red", [ "h-9.6", "v76.9", "h-153.6" ] ],
+    [ "servo1:GND", "gnd1:GND", "black", [ "h-19.2", "v-134.4", "h-105.6", "v28.8" ] ],
+    [ "servo1:PWM", "esp:13", "orange", [ "h-19.2", "v29", "h-115.2" ] ],
+    [ "bz1:2", "esp:4", "red", [ "v76.8", "h210.8" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v-9.6", "h134.4", "v-38.4", "h67.2" ] ],
+    [ "led1:C", "r1:2", "green", [ "v0" ] ],
+    [ "r1:1", "servo1:GND", "black", [ "v9.6", "h-28.8" ] ],
+    [ "led1:A", "servo1:V+", "red", [ "v0", "h-124.8", "v172.8" ] ]
+  ],
+  "dependencies": {}
+}
